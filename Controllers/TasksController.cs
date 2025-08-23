@@ -1,8 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using UsersTasksAPI.Models;
 using UsersTasksAPI.Repositories;
-using System.Collections.Generic;
-using System.Threading.Tasks;
+
 
 namespace UsersTasksAPI.Controllers
 {
@@ -17,6 +16,7 @@ namespace UsersTasksAPI.Controllers
             _taskRepository = taskRepository;
         }
 
+        
         [HttpGet]
         public async Task<ActionResult<List<UserTask>>> GetAllTasks()
         {
@@ -24,6 +24,7 @@ namespace UsersTasksAPI.Controllers
             return Ok(tasks);
         }
 
+        
         [HttpGet("{title}")]
         public async Task<ActionResult<UserTask>> GetTaskByTitle(string title)
         {
@@ -34,6 +35,7 @@ namespace UsersTasksAPI.Controllers
             return Ok(task);
         }
 
+        
         [HttpPost]
         public async Task<ActionResult<UserTask>> AddNewTask(UserTask newTask)
         {
@@ -44,6 +46,7 @@ namespace UsersTasksAPI.Controllers
             return CreatedAtAction(nameof(GetTaskByTitle), new { title = newTask.Title }, newTask);
         }
 
+        
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateTask(int id, UserTask updatedTask)
         {
@@ -54,6 +57,7 @@ namespace UsersTasksAPI.Controllers
             return NoContent();
         }
 
+        
         [HttpDelete("{title}")]
         public async Task<IActionResult> DeleteTaskByTitle(string title)
         {
@@ -63,6 +67,8 @@ namespace UsersTasksAPI.Controllers
 
             return NoContent();
         }
+
+        
         [HttpGet("filter")]
         public async Task<IActionResult> FilterTasks([FromQuery] string keyword)
         {
@@ -70,5 +76,36 @@ namespace UsersTasksAPI.Controllers
             return Ok(tasks);
         }
 
+        
+        [HttpGet("expired")]
+        public async Task<IActionResult> GetExpiredTasks()
+        {
+            var tasks = await _taskRepository.GetExpiredTasks();
+            return Ok(tasks);
+        }
+
+        
+        [HttpGet("active")]
+        public async Task<IActionResult> GetActiveTasks()
+        {
+            var tasks = await _taskRepository.GetActiveTasks();
+            return Ok(tasks);
+        }
+
+        
+        [HttpGet("bydate")]
+        public async Task<IActionResult> GetTasksByDueDate([FromQuery] DateTime date)
+        {
+            var tasks = await _taskRepository.GetTasksByDueDate(date);
+            return Ok(tasks);
+        }
+
+        
+        [HttpGet("byuser/{userId}")]
+        public async Task<IActionResult> GetTasksByUser(int userId)
+        {
+            var tasks = await _taskRepository.GetTasksByUser(userId);
+            return Ok(tasks);
+        }
     }
 }

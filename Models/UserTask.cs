@@ -15,6 +15,8 @@ namespace UsersTasksAPI.Models
         public int? Assignee { get; set; }  
         [Required]
         public DateTime DueDate { get; set; }
+        public bool IsComplete { get; set; }
+        public int UserID { get; set; }
 
         public User User { get; set; }
     }

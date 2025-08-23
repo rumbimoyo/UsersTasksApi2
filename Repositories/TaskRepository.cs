@@ -22,6 +22,34 @@ namespace UsersTasksAPI.Repositories
             return await _context.UserTasks.FirstOrDefaultAsync(t => t.Title == title);
         }
 
+        public async Task<IEnumerable<UserTask>> GetExpiredTasks()
+        {
+            return await _context.UserTasks
+                .Where(t => t.DueDate < DateTime.Today)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<UserTask>> GetActiveTasks()
+        {
+            return await _context.UserTasks
+                .Where(t => t.DueDate >= DateTime.Today && !t.IsComplete)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<UserTask>> GetTasksByDueDate(DateTime date)
+        {
+            return await _context.UserTasks
+                .Where(t => t.DueDate.Date == date.Date)
+                .ToListAsync();
+        }
+
+        public async Task<IEnumerable<UserTask>> GetTasksByUser(int userId)
+        {
+            return await _context.UserTasks
+                .Where(t => t.UserID == userId)
+                .ToListAsync();
+        }
+
         public async Task<bool> AddNewTask(UserTask task)
         {
             _context.UserTasks.Add(task);
@@ -38,6 +66,8 @@ namespace UsersTasksAPI.Repositories
             existingTask.Description = updatedTask.Description;
             existingTask.Assignee = updatedTask.Assignee;
             existingTask.DueDate = updatedTask.DueDate;
+            existingTask.IsComplete = updatedTask.IsComplete;
+            existingTask.UserID = updatedTask.UserID;
 
             return await _context.SaveChangesAsync() > 0;
         }
@@ -51,13 +81,14 @@ namespace UsersTasksAPI.Repositories
             _context.UserTasks.Remove(task);
             return await _context.SaveChangesAsync() > 0;
         }
-public async Task<List<UserTask>> FilterTasks(string keyword)
-{
-    return await _context.UserTasks
-        .Include(t => t.User)
-        .Where(t => t.Title.Contains(keyword) || t.Description.Contains(keyword))
-        .ToListAsync();
-}
 
+        public async Task<List<UserTask>> FilterTasks(string keyword)
+        {
+            return await _context.UserTasks
+                .Include(t => t.User)
+                .Where(t => t.Title.Contains(keyword) || t.Description.Contains(keyword))
+                .ToListAsync();
+        }
     }
 }
+
