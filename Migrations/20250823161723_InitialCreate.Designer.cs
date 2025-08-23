@@ -12,7 +12,7 @@ using UsersTasksAPI.Models;
 namespace UsersTasksApi.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250823082341_InitialCreate")]
+    [Migration("20250823161723_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -62,7 +62,6 @@ namespace UsersTasksApi.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("DueDate")

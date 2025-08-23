@@ -7,14 +7,15 @@ namespace UsersTasksAPI.Models
         public UserTask() { } 
 
         [Key]
-        public int TaskId { get; set; }
+        public int? TaskId { get; set; }
         [Required]
-        public string Title { get; set; }
-        public string Description { get; set; }
+        public string? Title { get; set; }
+        public string? Description { get; set; }
         [Required]
-        public int Assignee { get; set; }  
+        public int? Assignee { get; set; }  
         [Required]
         public DateTime DueDate { get; set; }
+
         public User User { get; set; }
     }
 }

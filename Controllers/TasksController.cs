@@ -63,5 +63,12 @@ namespace UsersTasksAPI.Controllers
 
             return NoContent();
         }
+        [HttpGet("filter")]
+        public async Task<IActionResult> FilterTasks([FromQuery] string keyword)
+        {
+            var tasks = await _taskRepository.FilterTasks(keyword);
+            return Ok(tasks);
+        }
+
     }
 }

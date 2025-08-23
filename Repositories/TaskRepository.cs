@@ -51,5 +51,13 @@ namespace UsersTasksAPI.Repositories
             _context.UserTasks.Remove(task);
             return await _context.SaveChangesAsync() > 0;
         }
+public async Task<List<UserTask>> FilterTasks(string keyword)
+{
+    return await _context.UserTasks
+        .Include(t => t.User)
+        .Where(t => t.Title.Contains(keyword) || t.Description.Contains(keyword))
+        .ToListAsync();
+}
+
     }
 }
