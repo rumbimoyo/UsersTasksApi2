@@ -14,9 +14,14 @@ This is a simple Web API project made with ASP.NET Core. It helps manage users a
   - Add, get, update, and delete users.
   - Add, get, update, and delete tasks.
 - I used repositories to handle the database actions.
-### Part 4: Filtering Tasks
-- I added filters to get tasks based on their status or due date.
-- These filters are done using query parameters in the GET request.
+### Part 4: Swagger and Filtering Tasks
+- I added Swagger to the project so that I can test and document all the API endpoints.
+- When you run the project, go to https://localhost:5268/swagger to see and try out all the endpoints.
+- I also added filters to get tasks based on:
+  - Keywords
+  - Due date
+  - Task status (active, expired)
+  - Tasks by user
 ## How to Run This Project
 1. Open the project in Visual Studio or VS Code.
 2. Make sure SQL Server is running (or update the connection string).
