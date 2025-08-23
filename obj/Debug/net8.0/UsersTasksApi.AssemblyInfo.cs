@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UsersTasksApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+221e928103b9bedf5034d407b04129842429688a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8dff2e50aad716840c37fea84ef9ffb62edfd038")]
 [assembly: System.Reflection.AssemblyProductAttribute("UsersTasksApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UsersTasksApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
